@@ -1,0 +1,38 @@
+\chapter{Introduction}
+
+\section{Contexte}
+La qualité de l'air peut changer rapidement. Des capteurs IoT produisent donc
+des mesures fréquentes de particules et de gaz. Le projet consiste à construire
+une plateforme capable de recevoir ces mesures, de les contrôler, de détecter
+des valeurs anormales et de préparer leur analyse.
+
+Le projet applique les principes \textbf{DataOps} et \textbf{MLOps}. Il relie
+ainsi l'ingestion des données, leur traitement, l'orchestration des pipelines
+et le futur cycle de vie des modèles de machine learning.
+
+\section{Problématique}
+Comment traiter des mesures de qualité de l'air en streaming et produire des
+informations fiables, tout en gardant un pipeline reproductible et facile à
+faire évoluer ?
+
+\section{Objectifs}
+\begin{itemize}
+  \item simuler des capteurs et publier leurs mesures dans Kafka ;
+  \item nettoyer, valider et analyser les données avec Spark ;
+  \item stocker les mesures et les métriques dans PostgreSQL ;
+  \item automatiser les traitements avec Apache Airflow ;
+  \item préparer un modèle de détection d'anomalies et son suivi avec MLflow ;
+  \item ajouter plus tard une API de prédiction, un tableau de bord et un
+        catalogue de données.
+\end{itemize}
+
+\begin{infobox}
+\textbf{État du rapport.} Ce document décrit l'état actuel du dépôt au
+29 décembre 2026. Il sera mis à jour au fur et à mesure de l'avancement du
+projet. Les éléments marqués « prévu » ne sont pas présentés comme terminés.
+\end{infobox}
+
+\section{Source des données}
+Le dépôt utilise principalement des données simulées représentant trois
+capteurs. La source OpenAQ est une référence possible pour une extension :
+\url{https://explore.openaq.org/locations/3847229}.

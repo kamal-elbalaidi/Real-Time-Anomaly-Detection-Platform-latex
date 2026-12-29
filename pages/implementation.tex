@@ -1,0 +1,58 @@
+\chapter{Réalisation DataOps}
+
+\section{Phase 1 -- Ingestion et ETL streaming}
+\status{secondary}{Terminée.} La chaîne d'intégration a été testée : le
+simulateur envoie les mesures à Kafka, Spark les traite et PostgreSQL conserve
+les résultats.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{c X c}
+\toprule
+\textbf{Jira} & \textbf{Tâche} & \textbf{État}\\
+\midrule
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-30}{KAN-30} & Simulateur Python & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-31}{KAN-31} & Topics Kafka et streaming & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-33}{KAN-33} & Traitement Spark & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-34}{KAN-34} & Stockage PostgreSQL & Terminé\\
+\bottomrule
+\end{tabularx}
+\caption{Travail réalisé pendant la phase 1}
+\end{table}
+
+\section{Phase 2 -- Orchestration}
+\status{secondary}{Terminée.} Le DAG quotidien est planifié à 01:00 UTC. Deux
+capteurs Airflow vérifient l'arrivée des données et la fin du streaming. Un
+DAG de backfill permet de recalculer une période historique. Des notifications
+email ou Slack peuvent être configurées en cas d'échec.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{c X c}
+\toprule
+\textbf{Jira} & \textbf{Tâche} & \textbf{État}\\
+\midrule
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-41}{KAN-41} & DAG quotidien & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-39}{KAN-39} & Capteurs de données & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-40}{KAN-40} & Backfill historique & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-38}{KAN-38} & Alertes d'échec & Terminé\\
+\bottomrule
+\end{tabularx}
+\caption{Travail réalisé pendant la phase 2}
+\end{table}
+
+\section{Lancement local}
+Les services sont lancés avec Docker Compose depuis le dépôt principal. La
+séquence recommandée est :
+\begin{enumerate}
+  \item installer les dépendances Python ;
+  \item démarrer Kafka et créer les trois topics ;
+  \item démarrer PostgreSQL et Spark ;
+  \item lancer le producteur puis vérifier les lignes dans PostgreSQL ;
+  \item démarrer Airflow et déclencher le DAG si nécessaire.
+\end{enumerate}
+
+\begin{infobox}
+Les mots de passe et les webhooks restent dans un fichier local \texttt{.env}
+et ne doivent jamais être ajoutés au dépôt.
+\end{infobox}

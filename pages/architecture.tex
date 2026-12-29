@@ -1,0 +1,58 @@
+\chapter{Architecture technique}
+
+\section{Vue générale}
+L'architecture sépare le chemin temps réel du traitement quotidien. Les
+messages entrent par Kafka. Spark les valide et applique les règles
+d'anomalie, puis PostgreSQL conserve les résultats. Airflow lance le traitement
+quotidien ou un recalcul historique.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 4mm,
+  box/.style={draw=primary!75,rounded corners=2pt,fill=lightprimary,
+              minimum height=10mm,text width=2.25cm,align=center,font=\small},
+  arrow/.style={-{Latex[length=2mm]},thick,color=secondary}
+]
+\node[box] (sim) {Simulateur\\Python};
+\node[box,right=of sim] (kafka) {Kafka\\\texttt{raw\_data}};
+\node[box,right=of kafka] (spark) {Spark\\Streaming};
+\node[box,right=of spark] (postgres) {PostgreSQL};
+\node[box,below=of spark] (airflow) {Airflow\\orchestration};
+\node[box,below=of postgres] (ml) {ML / MLflow\\(en cours)};
+\node[box,right=of postgres] (dash) {Dashboard\\prévu};
+\draw[arrow] (sim)--(kafka);
+\draw[arrow] (kafka)--(spark);
+\draw[arrow] (spark)--(postgres);
+\draw[arrow] (airflow)--(spark);
+\draw[arrow] (postgres)--(ml);
+\draw[arrow] (postgres)--(dash);
+\end{tikzpicture}
+\caption{Architecture fonctionnelle actuelle et extensions prévues}
+\label{fig:architecture}
+\end{figure}
+
+\section{Composants}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.3cm} X}
+\toprule
+Composant & Rôle dans la plateforme\\
+\midrule
+Simulateur Python & Produit des mesures pour trois capteurs, par défaut une fois par seconde.\\
+Kafka & Transporte les messages. Les topics prévus sont \texttt{raw\_data},
+\texttt{processed\_data} et \texttt{anomalies}.\\
+Spark Structured Streaming & Valide, déduplique et analyse les mesures en continu.\\
+PostgreSQL & Stocke les mesures, les anomalies, les agrégations et les métriques quotidiennes.\\
+Apache Airflow & Planifie le DAG quotidien, les capteurs de disponibilité et le backfill.\\
+MLflow / FastAPI & Suivi du modèle et service de prédiction, encore à intégrer.\\
+\bottomrule
+\end{tabularx}
+\caption{Rôle des principaux composants}
+\end{table}
+
+\section{Flux de données}
+Chaque mesure contient un identifiant de capteur, une date, une position et
+des valeurs environnementales. Spark écrit les résultats dans les tables
+\texttt{sensor\_measurements}, \texttt{anomalies}, \texttt{aggregated\_metrics}
+et \texttt{daily\_metrics}.

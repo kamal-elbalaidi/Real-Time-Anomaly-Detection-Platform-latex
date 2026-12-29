@@ -1,0 +1,52 @@
+\chapter{Machine learning et données}
+
+\section{Format d'une mesure}
+\begin{lstlisting}[style=jsonstyle,caption={Exemple simplifié d'une mesure}]
+{
+  "sensor_id": "CAP_001",
+  "timestamp": "2024-01-15T14:30:00Z",
+  "location": {"lat": 48.8566, "lon": 2.3522},
+  "measurements": {
+    "pm2_5": 12.5, "pm10": 25.3, "no2": 40.2,
+    "o3": 80.1, "temperature": 22.5, "humidity": 65
+  },
+  "status": "active"
+}
+\end{lstlisting}
+
+\section{Préparation du jeu de données}
+Le module de préparation lit la table nettoyée, contrôle les dates et les
+valeurs numériques, puis construit les variables \texttt{hour} et
+\texttt{day\_of\_week}. Les données sont triées dans le temps et séparées en
+ensembles d'entraînement (70\,\%), de validation (15\,\%) et de test (15\,\%).
+La variable \texttt{detected\_anomaly} reste la cible afin d'éviter une fuite
+de la cible dans les variables d'entrée.
+
+\section{État de la phase 3}
+La construction du dataset et l'entraînement de classificateurs sont déjà
+disponibles. Le suivi avec MLflow, l'intégration Airflow et l'API FastAPI
+restent à finaliser.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{c X c}
+\toprule
+\textbf{Jira} & \textbf{Travail} & \textbf{État}\\
+\midrule
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-43}{KAN-43} & Préparer le dataset ML & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-44}{KAN-44} & Entraîner le classificateur & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-45}{KAN-45} & Prévision PM2.5 optionnelle & Terminé\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-46}{KAN-46} & Tracking et Registry MLflow & À faire\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-47}{KAN-47} & Intégration MLflow--Airflow & À faire\\
+\href{https://kamalelbalaidi.atlassian.net/browse/KAN-48}{KAN-48} & API de prédiction FastAPI & À faire\\
+\bottomrule
+\end{tabularx}
+\caption{Avancement de la phase machine learning}
+\end{table}
+
+\section{Modèles étudiés}
+Deux problèmes sont envisagés : la classification binaire
+\emph{anomalie / normal} et la prévision de la prochaine mesure PM2.5. Le
+clustering de capteurs reste une possibilité d'amélioration. Les résultats
+actuels sont obtenus sur des données simulées ; ils devront être confirmés
+sur des données réelles.

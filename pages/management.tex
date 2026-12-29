@@ -1,0 +1,43 @@
+\chapter{Suivi du projet}
+
+\section{Phases et état global}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.8cm} X c}
+\toprule
+Phase & Contenu & État\\
+\midrule
+1 & Ingestion, Kafka, Spark et PostgreSQL & \status{secondary}{Terminé}\\
+2 & Airflow, DAG quotidien, capteurs et backfill & \status{secondary}{Terminé}\\
+3 & Dataset, modèles, MLflow et FastAPI & \status{primary}{En cours}\\
+4 & Catalogue de données et dashboard & \status{primary}{Prévu}\\
+\bottomrule
+\end{tabularx}
+\caption{Résumé de l'avancement}
+\end{table}
+
+\section{Jira}
+Le suivi est organisé par épics :
+\begin{itemize}
+  \item \href{https://kamalelbalaidi.atlassian.net/browse/KAN-29}{KAN-29} :
+        ingestion et ETL streaming ;
+  \item \href{https://kamalelbalaidi.atlassian.net/browse/KAN-32}{KAN-32} :
+        orchestration Airflow ;
+  \item \href{https://kamalelbalaidi.atlassian.net/browse/KAN-42}{KAN-42} :
+        cycle de vie ML ;
+  \item \href{https://kamalelbalaidi.atlassian.net/browse/KAN-49}{KAN-49} :
+        catalogue et visualisation.
+\end{itemize}
+
+\section{Prochaines étapes}
+\begin{enumerate}
+  \item connecter MLflow au pipeline d'entraînement ;
+  \item enregistrer les versions et les étapes des modèles ;
+  \item exposer le modèle retenu avec FastAPI ;
+  \item créer un dashboard de qualité de l'air et de performance ;
+  \item documenter les métriques finales : latence, précision et qualité des données.
+\end{enumerate}
+
+\section{Répartition}
+Kamal El Balaidi et Rida Aouini participent à l'implémentation, à
+l'intégration, aux tests et à la documentation du projet.
