@@ -1,38 +1,57 @@
 \chapter{Introduction}
 
 \section{Contexte}
-La qualité de l'air peut changer rapidement. Des capteurs IoT produisent donc
-des mesures fréquentes de particules et de gaz. Le projet consiste à construire
-une plateforme capable de recevoir ces mesures, de les contrôler, de détecter
-des valeurs anormales et de préparer leur analyse.
+La qualité de l'air change selon le lieu, l'heure et les conditions
+météorologiques. Les capteurs IoT produisent des mesures fréquentes, par
+exemple les particules PM2.5 et PM10, le NO2, l'O3, la température et
+l'humidité.
 
-Le projet applique les principes \textbf{DataOps} et \textbf{MLOps}. Il relie
-ainsi l'ingestion des données, leur traitement, l'orchestration des pipelines
-et le futur cycle de vie des modèles de machine learning.
+Le projet construit une plateforme qui reçoit ces mesures, les traite,
+repère les valeurs anormales et facilite leur consultation. Il utilise les
+principes \textbf{DataOps} et \textbf{MLOps} pour organiser les données,
+automatiser les traitements et suivre les modèles.
 
 \section{Problématique}
-Comment traiter des mesures de qualité de l'air en streaming et produire des
-informations fiables, tout en gardant un pipeline reproductible et facile à
-faire évoluer ?
+Comment traiter des mesures de qualité de l'air en continu, détecter les
+valeurs inhabituelles et garder un pipeline clair, reproductible et facile
+à maintenir ?
 
 \section{Objectifs}
 \begin{itemize}
-  \item simuler des capteurs et publier leurs mesures dans Kafka ;
-  \item nettoyer, valider et analyser les données avec Spark ;
-  \item stocker les mesures et les métriques dans PostgreSQL ;
+  \item simuler des capteurs et envoyer leurs mesures dans Kafka ;
+  \item traiter et contrôler les données avec Spark ;
+  \item conserver les mesures et les résultats dans PostgreSQL ;
   \item automatiser les traitements avec Apache Airflow ;
-  \item préparer un modèle de détection d'anomalies et son suivi avec MLflow ;
-  \item ajouter plus tard une API de prédiction, un tableau de bord et un
-        catalogue de données.
+  \item préparer et suivre les modèles avec MLflow ;
+  \item exposer les fonctions utiles avec FastAPI ;
+  \item présenter les informations dans un dashboard.
 \end{itemize}
 
-\begin{infobox}
-\textbf{État du rapport.} Ce document décrit l'état actuel du dépôt au
-29 décembre 2026. Il sera mis à jour au fur et à mesure de l'avancement du
-projet. Les éléments marqués « prévu » ne sont pas présentés comme terminés.
-\end{infobox}
+\section{Méthode de travail}
+Le projet est organisé en phases. Chaque phase regroupe des tâches techniques
+suivies dans Jira. Le code reste dans le dépôt principal et ce dépôt contient
+le rapport LaTeX. Cette séparation permet de faire évoluer le logiciel et sa
+documentation sans mélanger leurs fichiers.
 
-\section{Source des données}
-Le dépôt utilise principalement des données simulées représentant trois
-capteurs. La source OpenAQ est une référence possible pour une extension :
-\url{https://explore.openaq.org/locations/3847229}.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  step/.style={draw=primary!75,rounded corners=3pt,fill=lightprimary,
+    text width=2.65cm,minimum height=13mm,align=center,font=\small\bfseries},
+  arr/.style={-{Latex[length=2mm]},thick,secondary}
+]
+\node[step] (a) {Collecter les\\mesures};
+\node[step,right=5mm of a] (b) {Traiter et\\contrôler};
+\node[step,right=5mm of b] (c) {Détecter les\\anomalies};
+\node[step,right=5mm of c] (d) {Visualiser les\\résultats};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}
+\caption{Objectif général de la plateforme}
+\label{fig:objectif}
+\end{figure}
+
+\begin{infobox}
+\textbf{Périmètre du rapport.} Les quatre phases sont marquées comme
+terminées dans Jira au 31 décembre 2026. Les résultats de performance ne sont
+pas inventés : ils seront ajoutés après des mesures reproductibles.
+\end{infobox}
