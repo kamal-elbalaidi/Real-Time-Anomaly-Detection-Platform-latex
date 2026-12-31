@@ -1,58 +1,68 @@
 \chapter{Architecture technique}
 
 \section{Vue générale}
-L'architecture sépare le chemin temps réel du traitement quotidien. Les
-messages entrent par Kafka. Spark les valide et applique les règles
-d'anomalie, puis PostgreSQL conserve les résultats. Airflow lance le traitement
-quotidien ou un recalcul historique.
+La plateforme est organisée en plusieurs blocs. Le simulateur produit les
+mesures. Kafka transporte les messages. Spark les traite et calcule les
+informations utiles. PostgreSQL conserve les résultats. Airflow organise les
+traitements planifiés. Les composants ML et le dashboard permettent ensuite
+d'exploiter les données.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-  node distance=6mm and 4mm,
+  node distance=7mm and 5mm,
   box/.style={draw=primary!75,rounded corners=2pt,fill=lightprimary,
-              minimum height=10mm,text width=2.25cm,align=center,font=\small},
+    minimum height=12mm,text width=2.15cm,align=center,font=\small},
+  service/.style={draw=secondary!75,rounded corners=2pt,fill=secondary!8,
+    minimum height=11mm,text width=2.2cm,align=center,font=\small},
   arrow/.style={-{Latex[length=2mm]},thick,color=secondary}
 ]
 \node[box] (sim) {Simulateur\\Python};
-\node[box,right=of sim] (kafka) {Kafka\\\texttt{raw\_data}};
+\node[box,right=of sim] (kafka) {Apache Kafka\\Topics};
 \node[box,right=of kafka] (spark) {Spark\\Streaming};
-\node[box,right=of spark] (postgres) {PostgreSQL};
-\node[box,below=of spark] (airflow) {Airflow\\orchestration};
-\node[box,below=of postgres] (ml) {ML / MLflow\\(en cours)};
-\node[box,right=of postgres] (dash) {Dashboard\\prévu};
-\draw[arrow] (sim)--(kafka);
-\draw[arrow] (kafka)--(spark);
-\draw[arrow] (spark)--(postgres);
-\draw[arrow] (airflow)--(spark);
-\draw[arrow] (postgres)--(ml);
-\draw[arrow] (postgres)--(dash);
+\node[box,right=of spark] (db) {PostgreSQL\\Stockage};
+\node[service,below=of spark] (air) {Apache Airflow\\Orchestration};
+\node[service,below=of db] (ml) {MLflow\\Cycle ML};
+\node[service,right=of db] (api) {FastAPI\\API};
+\node[service,below=of api] (dash) {Dashboard\\Visualisation};
+\draw[arrow] (sim)--(kafka); \draw[arrow] (kafka)--(spark);
+\draw[arrow] (spark)--(db); \draw[arrow] (air)--(spark);
+\draw[arrow] (db)--(ml); \draw[arrow] (db)--(api);
+\draw[arrow] (api)--(dash);
 \end{tikzpicture}
-\caption{Architecture fonctionnelle actuelle et extensions prévues}
+\caption{Architecture fonctionnelle de la plateforme}
 \label{fig:architecture}
 \end{figure}
 
-\section{Composants}
+\section{Rôle des composants}
 \begin{table}[H]
 \centering
-\begin{tabularx}{\textwidth}{>{\bfseries}p{3.3cm} X}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X}
 \toprule
-Composant & Rôle dans la plateforme\\
+Composant & Rôle\\
 \midrule
-Simulateur Python & Produit des mesures pour trois capteurs, par défaut une fois par seconde.\\
-Kafka & Transporte les messages. Les topics prévus sont \texttt{raw\_data},
-\texttt{processed\_data} et \texttt{anomalies}.\\
-Spark Structured Streaming & Valide, déduplique et analyse les mesures en continu.\\
-PostgreSQL & Stocke les mesures, les anomalies, les agrégations et les métriques quotidiennes.\\
-Apache Airflow & Planifie le DAG quotidien, les capteurs de disponibilité et le backfill.\\
-MLflow / FastAPI & Suivi du modèle et service de prédiction, encore à intégrer.\\
+Simulateur Python & Produit des mesures de capteurs pour tester la plateforme.\\
+Kafka & Transporte les messages entre les producteurs et les traitements.\\
+Spark Structured Streaming & Lit les messages, contrôle les données et calcule les résultats.\\
+PostgreSQL & Stocke les mesures, les anomalies et les métriques.\\
+Apache Airflow & Planifie les DAG quotidiens et les recalculs historiques.\\
+MLflow & Suit les expériences et les versions des modèles.\\
+FastAPI & Fournit une interface HTTP pour les fonctions de prédiction.\\
+Dashboard & Présente les données et les résultats de manière visuelle.\\
 \bottomrule
 \end{tabularx}
-\caption{Rôle des principaux composants}
+\caption{Composants principaux}
 \end{table}
 
-\section{Flux de données}
-Chaque mesure contient un identifiant de capteur, une date, une position et
-des valeurs environnementales. Spark écrit les résultats dans les tables
-\texttt{sensor\_measurements}, \texttt{anomalies}, \texttt{aggregated\_metrics}
-et \texttt{daily\_metrics}.
+\section{Flux des données}
+Une mesure contient un identifiant de capteur, une date, une position et
+plusieurs valeurs environnementales. Les traitements contrôlent les données
+avant leur stockage. Les tables principales documentées dans le projet sont
+\texttt{sensor\_measurements}, \texttt{anomalies},
+\texttt{aggregated\_metrics} et \texttt{daily\_metrics}.
+
+\section{Topics Kafka}
+Les topics séparent les étapes du flux : \texttt{raw\_data} pour les
+messages reçus, \texttt{processed\_data} pour les données traitées et
+\texttt{anomalies} pour les événements détectés. Cette séparation rend le
+pipeline plus facile à comprendre et à faire évoluer.
