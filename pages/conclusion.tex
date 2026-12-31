@@ -1,17 +1,26 @@
 \chapter{Conclusion}
 
-Ce projet met en place une base complète pour surveiller la qualité de l'air
-en temps réel. Les deux premières phases sont fonctionnelles : les mesures
-sont produites, transportées, traitées et stockées ; Airflow automatise ensuite
-le traitement quotidien et le recalcul historique.
+Le projet a construit une plateforme de traitement des mesures de qualité
+de l'air. La chaîne de données s'appuie sur Python, Kafka, Spark et
+PostgreSQL. Airflow organise les traitements planifiés et les recalculs
+historiques. Le travail Machine Learning ajoute la préparation des données,
+l'entraînement, le suivi des modèles et une API. La phase de visualisation
+ajoute le catalogue et le dashboard.
 
-La phase machine learning a commencé avec un dataset reproductible et des
-modèles de base. La prochaine étape importante est de terminer le suivi MLflow,
-puis de relier le modèle à une API de prédiction. Enfin, le dashboard et le
-catalogue rendront les données plus faciles à comprendre et à exploiter.
+Les quatre phases principales sont clôturées dans Jira au 31 décembre 2026.
+Le projet dispose donc d'une base technique organisée et documentée.
+
+\section*{Perspectives}
+\begin{itemize}
+  \item valider les modèles avec des données réelles et des métriques
+        clairement définies ;
+  \item mesurer la latence et la stabilité du pipeline ;
+  \item améliorer la surveillance et la gestion des erreurs ;
+  \item enrichir le dashboard selon les besoins des utilisateurs.
+\end{itemize}
 
 \begin{infobox}
-Ce rapport est volontairement évolutif. Lors de chaque nouvelle livraison,
-les états Jira, les résultats expérimentaux, les captures et les métriques
-pourront être ajoutés sans changer la structure générale du document.
+Le rapport garde une structure simple et évolutive : chaque chapitre décrit
+une partie du système. Les futures améliorations pourront être ajoutées dans
+le chapitre correspondant, sans reconstruire toute la documentation.
 \end{infobox}
