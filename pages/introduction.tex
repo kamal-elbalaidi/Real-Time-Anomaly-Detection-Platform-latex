@@ -36,14 +36,14 @@ documentation sans mélanger leurs fichiers.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-  step/.style={draw=primary!75,rounded corners=3pt,fill=lightprimary,
+  phase/.style={draw=primary!75,rounded corners=3pt,fill=lightprimary,
     text width=2.65cm,minimum height=13mm,align=center,font=\small\bfseries},
   arr/.style={-{Latex[length=2mm]},thick,secondary}
 ]
-\node[step] (a) {Collecter les\\mesures};
-\node[step,right=5mm of a] (b) {Traiter et\\contrôler};
-\node[step,right=5mm of b] (c) {Détecter les\\anomalies};
-\node[step,right=5mm of c] (d) {Visualiser les\\résultats};
+\node[phase] (a) {Collecter les\\mesures};
+\node[phase,right=5mm of a] (b) {Traiter et\\contrôler};
+\node[phase,right=5mm of b] (c) {Détecter les\\anomalies};
+\node[phase,right=5mm of c] (d) {Visualiser les\\résultats};
 \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
 \end{tikzpicture}
 \caption{Objectif général de la plateforme}

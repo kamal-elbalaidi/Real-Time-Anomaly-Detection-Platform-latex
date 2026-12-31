@@ -18,7 +18,6 @@
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
 \usepackage{listings}
 \usepackage{tcolorbox}
-\usepackage{lastpage}
 
 \definecolor{primary}{HTML}{6B1878}
 \definecolor{secondary}{HTML}{198CCB}
@@ -35,7 +34,7 @@
   pdfauthor={Kamal El Balaidi et Rida Aouini}
 }
 
-\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{label=\textbullet,leftmargin=*,itemsep=2pt,topsep=4pt}
 \setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -54,9 +53,12 @@
 \fancyhf{}
 \fancyhead[L]{\small\textit{Détection d'anomalies en temps réel}}
 \fancyhead[R]{\small DataOps \& MLOps}
-\fancyfoot[C]{\thepage\ /\ \pageref{LastPage}}
+\fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
 
 \lstdefinestyle{jsonstyle}{
   language={}, basicstyle=\ttfamily\small, backgroundcolor=\color{codebg},
